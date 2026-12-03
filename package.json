@@ -1,0 +1,18 @@
+{
+  "name": "quiz-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quiz Arena — Live Real-Time Multiplayer Quiz Platform",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "test:server": "npm --prefix server test",
+    "loadtest": "node loadtest/join-and-answer.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
